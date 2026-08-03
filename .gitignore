@@ -1,0 +1,12 @@
+# Pipeline artefacts - regenerate with the Python scripts
+Images/_report_web/
+Reports/_*.png
+Reports/_*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Excel lock files
+~$*.xlsx

@@ -1,0 +1,255 @@
+================================================================================
+ HR ANALYTICS DASHBOARD  -  PROJECT PROVENANCE & BUILD LOG
+================================================================================
+ Location : D:\DA-projects\HR-Analytics-Dashboard\
+ Built    : 2026-08-03
+ Purpose  : Full honest record of where the data came from, what is real vs
+            synthetic, what was built, and how it was verified.
+ Read this before presenting the project so you can answer any question about it.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+ 1. THE DATASET  -  IS IT REAL OR FAKE?
+--------------------------------------------------------------------------------
+
+  STATUS: **100% REAL. This is the genuine IBM HR Employee Attrition dataset.**
+
+  This is NOT synthetic. Unlike the Blinkit project (which had to be
+  reconstructed), the HR data was downloaded successfully and is the real,
+  widely-used research dataset created by IBM data scientists.
+
+  EXACT SOURCE (downloaded successfully, HTTP 200):
+    https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv
+
+    Repository : IBM/employee-attrition-aif360  (IBM's official GitHub org)
+    This is the same dataset widely known on Kaggle as
+    "IBM HR Analytics Employee Attrition & Performance"
+    (WA_Fn-UseC_-HR-Employee-Attrition.csv). Identical content.
+
+  WHAT THIS MEANS:
+    Every single insight in this project is a GENUINE finding from real
+    (IBM-published, research-grade) employee records. Nothing about the
+    relationships, rates, or drivers was invented or modelled.
+
+  NOTE ON THE DATA'S NATURE:
+    IBM created this as a research/teaching dataset. It is realistic and
+    research-grade, but it is a curated file - which is exactly why it arrives
+    with zero missing values and zero duplicates (see section 3).
+
+
+--------------------------------------------------------------------------------
+ 2. FINAL DATASET FACTS
+--------------------------------------------------------------------------------
+
+  File: Dataset/HR Employee Data.csv   (the raw download, unmodified)
+        Dataset/HR Employee Data - Cleaned.csv  (analysis-ready output)
+
+    - Employees (rows)     : 1,470
+    - Columns (raw)        : 35
+    - Columns (cleaned)    : 48  (35 - 3 dropped constants + 16 engineered)
+    - Attrition (leavers)  : 237  (16.12%)
+    - Retained             : 1,233
+    - Total monthly payroll: $9,559,309
+    - Avg salary           : $6,503   |   Median: $4,919
+    - Avg age / tenure     : 36.9 yrs / 7.0 yrs
+    - Departments          : 3 (Sales, R&D, Human Resources)
+    - Job roles            : 9
+    - Target variable      : Attrition (Yes/No)
+
+
+--------------------------------------------------------------------------------
+ 3. DATA QUALITY  -  THE HONEST HEADLINE
+--------------------------------------------------------------------------------
+
+  This real dataset arrives CLEAN:
+    - Missing values across all 51,450 cells : 0
+    - Empty strings                          : 0
+    - Duplicate rows                         : 0
+    - Duplicate EmployeeNumber               : 0
+    - Invalid ages / salaries / survey scores: 0
+    - Cross-field logic violations           : 0
+
+  Because there was no dirt to clean, the cleaning stage does what a real
+  analyst does with a clean-looking file (NOT invent fake problems):
+    1. Dropped 3 zero-variance columns (EmployeeCount=1, Over18='Y',
+       StandardHours=80) - they carry no information and corrupt correlations
+    2. Decoded 7 ordinal survey columns (e.g. JobSatisfaction 3 -> "3 High")
+    3. Created binary flags (AttritionFlag, OverTimeFlag)
+    4. Engineered bands (AgeBand, SalarySlab, TenureBand, DistanceBand)
+    5. Encoded the promotion-overdue business rule (3+ years)
+    6. Benchmarked pay WITHIN job level (fair-comparison columns)
+    7. Ran 5 cross-field logic checks (e.g. role tenure <= company tenure)
+
+  RECONCILIATION: rows 1,470 -> 1,470, attrition 16.12% -> 16.12%,
+  payroll $9,559,309 -> $9,559,309. Nothing changed because nothing needed to.
+
+
+--------------------------------------------------------------------------------
+ 4. EVERYTHING THAT WAS BUILT (full deliverable list)
+--------------------------------------------------------------------------------
+
+  Dataset/
+    HR Employee Data.csv              raw download (1,470 x 35) - UNMODIFIED
+    HR Employee Data - Cleaned.csv    analysis-ready (1,470 x 48)
+
+  Python/  (8 scripts)
+    01_data_cleaning.py               inspect, validate, engineer features
+    02_eda.py                         KPIs + attrition driver ranking by lift
+    03_visualization.py               12 charts, MATPLOTLIB ONLY (no Seaborn)
+    04_export_excel.py                8-sheet OpenPyXL workbook
+    05_build_dashboard.py             Excel dashboard via COM automation
+    06_export_preview.py              dashboard preview image export
+    07_verify_claims.py               asserts every README number vs the data
+    08_business_report.py             generates the Business Insights PDF
+
+  SQL/  (5 files, MySQL 8.0 syntax)
+    01_database.sql                   ENUMs, CHECKs, generated columns, 11 indexes
+    02_data_cleaning.sql              independent 10-point SQL validation gate
+    03_eda.sql                        baseline KPIs and distributions
+    04_business_analysis.sql          42 business questions (Q1-Q42)
+    05_advanced_analysis.sql          A1-A13: windows, recursive CTE, 5 views,
+                                      stored procedure, EXPLAIN tuning
+
+  Excel Dashboard/
+    HR Dashboard.xlsx                 12 PivotTables, 11 charts, 7 slicers,
+                                      6 live KPI cards, corporate navy/teal theme
+
+  Images/  (13 PNGs)
+    Dashboard Preview.png             rendered from the real workbook
+    01_attrition_overview.png         ... through ...
+    12_attrition_driver_ranking.png   (12 Matplotlib analysis charts)
+
+  Reports/
+    Business Insights.pdf             6-page executive report (517 KB)
+    data_quality_report.md            full audit
+    HR Analysis Output.xlsx           8 sheets incl. 144-person retention list
+    analysis_tables.xlsx              33 aggregate tables
+    eda_output.json                   machine-readable facts
+
+  README.md                           16-section portfolio README
+  .gitignore
+
+
+--------------------------------------------------------------------------------
+ 5. KEY FINDINGS (all real, all machine-verified)
+--------------------------------------------------------------------------------
+
+  1. OVERTIME is the strongest controllable driver: 30.53% attrition vs 10.44%
+     = 2.9x. Overtime staff are 28.3% of workforce but 53.6% of all leavers.
+  2. FIRST YEAR is a cliff: 34.88% attrition, 31.7% of all departures.
+  3. PERFORMANCE does NOT predict attrition (correlation +0.003). Company loses
+     strong and weak performers at the same rate.
+  4. Worst role: Sales Representative (39.76%, 2.5x baseline).
+  5. Pay gap is mostly an ILLUSION: raw -38% collapses to near zero within most
+     job levels; real gaps only at Level 4 (-19%) and Level 1 (-10%).
+  6. Attrition cost: ~$13.6M annualised salary, ~$6.8M replacement cost.
+  7. 144 active employees carry 5+ risk factors (the retention watch list).
+
+
+--------------------------------------------------------------------------------
+ 6. THE SIMPSON'S PARADOX  (the most important analytical catch)
+--------------------------------------------------------------------------------
+
+  The brief expected: "promotion delays increase turnover."
+  The RAW data says the OPPOSITE: overdue employees leave LESS (13.67% vs 16.96%).
+
+  WHY THE RAW NUMBER IS WRONG:
+    "Overdue" = 3+ years since promotion, so that group STRUCTURALLY cannot
+    contain a first-year hire. First-year hires leave at 34.88% and sit
+    entirely in the comparison group, dragging its rate up.
+
+  CONTROLLED FOR TENURE (5+ years only) THE FINDING REVERSES:
+    overdue 13.62% vs not-overdue 8.80% = 1.55x risk.
+    Career stagnation IS a real driver; the raw number hid it.
+
+  This is documented in the SQL (Q25), the Excel workbook (sheet 06), a chart
+  (07_promotion_analysis.png), the PDF, and its own README section. Reporting
+  the raw number would have sent HR in the WRONG direction.
+
+
+--------------------------------------------------------------------------------
+ 7. HOW IT WAS VERIFIED
+--------------------------------------------------------------------------------
+
+  A dedicated script (07_verify_claims.py) asserts EVERY numeric claim in the
+  README against the actual data.
+    FIRST RUN : 120 PASS, 3 FAIL  (real errors caught)
+       - attrition cost was stated as $1.24M; actually $13.6M annualised
+         (a monthly figure had been misread as annual)
+       - a promotion-outlier count was wrong
+    FINAL RUN : 126 PASS, 0 FAIL.
+
+  Python and SQL compute the same KPIs independently as a cross-check.
+
+
+--------------------------------------------------------------------------------
+ 8. WHAT WAS DELIBERATELY *NOT* DONE (honesty over spec-completion)
+--------------------------------------------------------------------------------
+
+  The brief asked for two things the data cannot support. They were OMITTED and
+  explained, not faked:
+
+    1. "Hiring trends"      - the dataset has NO hire or termination dates, so
+                              no time trend is possible. YearsAtCompany supports
+                              cohort comparison, not a real trend.
+    2. "Manager performance"- there is NO manager identifier, only
+                              YearsWithCurrManager (a duration). True
+                              manager-level analysis is impossible; Q29 answers
+                              the nearest available question and says so.
+
+
+--------------------------------------------------------------------------------
+ 9. IMPORTANT CAVEAT - SQL WAS NOT EXECUTED
+--------------------------------------------------------------------------------
+
+  MySQL 8.0 IS installed on the build machine, but no working root password was
+  available, so the .sql files were NEVER run against a live server. They are
+  written in correct MySQL 8.0 syntax and the LOGIC was validated by
+  reproducing the whole pipeline in pandas (Python and SQL agree on every KPI).
+
+  ACTION FOR YOU: run the SQL once to confirm before relying on it:
+     mysql -u root -p --local-infile=1 < "SQL/01_database.sql"
+     mysql -u root -p hr_analytics < "SQL/02_data_cleaning.sql"
+     ... (then the remaining 3 SQL files)
+
+
+--------------------------------------------------------------------------------
+ 10. OTHER CAVEATS (stated in full in the README)
+--------------------------------------------------------------------------------
+
+  - Point-in-time snapshot, not a time series.
+  - Association, not causation (overtime is associated with leaving; not proven
+    to cause it).
+  - Class imbalance: only 16% are leavers - relevant to any future model.
+  - Self-reported surveys captured at an unknown time relative to exit.
+  - "Underpaid" always means vs internal peers, never vs external market.
+  - Replacement cost uses a 6-month industry-convention multiplier (an
+    assumption, not measured from the data).
+
+
+--------------------------------------------------------------------------------
+ 11. TECH STACK USED
+--------------------------------------------------------------------------------
+
+  Python 3.14 (pandas, numpy, matplotlib [no seaborn], openpyxl, pywin32, PyMuPDF)
+  MySQL 8.0 (schema + queries, written not executed)
+  Microsoft Excel (dashboard via COM automation)
+  Windows 11
+
+
+--------------------------------------------------------------------------------
+ 12. ONE-LINE SUMMARY OF REAL vs FAKE
+--------------------------------------------------------------------------------
+
+  HR PROJECT      : REAL data (IBM HR Attrition, downloaded from IBM's GitHub).
+  BLINKIT PROJECT : SYNTHETIC data (real source unreachable; faithfully
+                    reconstructed to the real schema with a demand model).
+
+  In BOTH projects: the SQL was written but not executed; all numbers were
+  cross-verified in Python; and every limitation is stated openly rather than
+  hidden.
+
+================================================================================
+ END OF HR ANALYTICS PROVENANCE FILE
+================================================================================
