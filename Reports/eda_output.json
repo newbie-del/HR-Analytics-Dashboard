@@ -1,0 +1,136 @@
+{
+  "total_employees": 1470,
+  "active_employees": 1233,
+  "leavers": 237,
+  "attrition_rate": 16.12,
+  "retention_rate": 83.88,
+  "avg_salary": 6502.93,
+  "median_salary": 4919.0,
+  "total_monthly_payroll": 9559309,
+  "avg_age": 36.9,
+  "avg_years_at_company": 7.01,
+  "avg_total_experience": 11.28,
+  "avg_job_satisfaction": 2.73,
+  "avg_environment_satisfaction": 2.72,
+  "avg_worklife_balance": 2.76,
+  "avg_performance_rating": 3.15,
+  "departments": 3,
+  "job_roles": 9,
+  "education_fields": 6,
+  "pct_male": 60.0,
+  "pct_female": 40.0,
+  "pct_overtime": 28.3,
+  "pct_promotion_overdue": 25.37,
+  "overtime_headcount": 416,
+  "overtime_pct_of_workforce": 28.3,
+  "overtime_attrition": 30.53,
+  "no_overtime_attrition": 10.44,
+  "overtime_multiple": 2.93,
+  "overtime_share_of_leavers": 53.59,
+  "ot_lowsat_attrition": 35.71,
+  "ot_lowsat_headcount": 84,
+  "leaver_median_income": 3202.0,
+  "stayer_median_income": 5204.0,
+  "raw_pay_gap_pct": -38.47,
+  "below_level_median_attrition": 18.42,
+  "at_or_above_level_median_attrition": 13.84,
+  "overdue_headcount": 373,
+  "overdue_pct": 25.37,
+  "overdue_attrition": 13.67,
+  "recent_promo_attrition": 16.96,
+  "controlled_note": "compared within 5+ years tenure",
+  "overdue_attrition_5yr": 13.62,
+  "not_overdue_attrition_5yr": 8.8,
+  "overdue_lift_controlled": 1.55,
+  "overdue_n_5yr": 367,
+  "not_overdue_n_5yr": 523,
+  "role_stuck_attrition": 10.52,
+  "role_mobile_attrition": 18.88,
+  "promotion_eligible_active": 322,
+  "promotion_eligible_pct": 26.12,
+  "first_year_headcount": 215,
+  "first_year_attrition": 34.88,
+  "first_year_share_of_leavers": 31.65,
+  "median_tenure_leavers": 3.0,
+  "median_tenure_stayers": 6.0,
+  "worst_department": {
+    "segment": "Sales",
+    "rate": 20.63,
+    "lift": 1.28,
+    "n": 446
+  },
+  "best_department": {
+    "segment": "Research & Development",
+    "rate": 13.84,
+    "lift": 0.86,
+    "n": 961
+  },
+  "worst_job_role": {
+    "segment": "Sales Representative",
+    "rate": 39.76,
+    "lift": 2.47,
+    "n": 83
+  },
+  "worst_age_band": {
+    "segment": "18-25",
+    "rate": 35.77,
+    "lift": 2.22,
+    "n": 123
+  },
+  "worst_salary_slab": {
+    "segment": "<3K",
+    "rate": 28.61,
+    "lift": 1.77,
+    "n": 395
+  },
+  "worst_tenure_band": {
+    "segment": "0-1 yr",
+    "rate": 34.88,
+    "lift": 2.16,
+    "n": 215
+  },
+  "worst_travel": {
+    "segment": "Travel Frequently",
+    "rate": 24.91,
+    "lift": 1.55,
+    "n": 277
+  },
+  "worst_marital": {
+    "segment": "Single",
+    "rate": 25.53,
+    "lift": 1.58,
+    "n": 470
+  },
+  "worst_joblevel": {
+    "segment": "1",
+    "rate": 26.34,
+    "lift": 1.63,
+    "n": 543
+  },
+  "lowsat_attrition": 22.84,
+  "lowenv_attrition": 25.35,
+  "lowwlb_attrition": 31.25,
+  "baseline": 16.12,
+  "top_positive_corr": {
+    "MonthlyRate": 0.0152,
+    "NumCompaniesWorked": 0.0435,
+    "BelowLevelMedian": 0.0622,
+    "DistanceFromHome": 0.0779,
+    "OverTimeFlag": 0.2461
+  },
+  "top_negative_corr": {
+    "TotalWorkingYears": -0.1711,
+    "JobLevel": -0.1691,
+    "YearsInCurrentRole": -0.1605,
+    "MonthlyIncome": -0.1598,
+    "Age": -0.1592
+  },
+  "stock_option_0": {
+    "rate": 24.41,
+    "n": 631
+  },
+  "no_training": {
+    "rate": 27.78,
+    "n": 54
+  }
+}
