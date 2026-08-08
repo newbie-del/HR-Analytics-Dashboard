@@ -50,8 +50,8 @@ The repository uses numbered branches to mirror project build phases:
 - `12-dashboard-automation`
 - `13-verification`
 - `14-reports`
-- `15-chart-assets`
-- `16-dashboard-workbook`
+- `15-dashboard-workbook`
+- `16-chart-assets`
 - `17-readme-assets`
 - `18-professional-readme`
 - `19-repository-guide`
