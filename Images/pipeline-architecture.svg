@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330" role="img" aria-labelledby="title desc">
+  <title id="title">HR analytics pipeline architecture</title>
+  <desc id="desc">Raw employee records flow through profiling, feature engineering, a SQL analytical layer, verification, and the Excel dashboard.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#0e7c86"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="330" fill="#f5fafc"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="52" y="48" font-size="30" font-weight="800" fill="#0f2a44">Reproducible Analytics Pipeline</text>
+    <text x="52" y="78" font-size="16" fill="#4b5563">Every number in the dashboard is asserted against the data by a scripted step.</text>
+    <g font-size="15" font-weight="700" fill="#0f2a44">
+      <rect x="52" y="125" width="145" height="86" rx="10" fill="#ffffff" stroke="#0e9aa7" stroke-width="3"/>
+      <text x="82" y="160">Raw CSV</text>
+      <text x="72" y="184" font-size="13" font-weight="600" fill="#6b7280">1,470 × 35</text>
+      <rect x="248" y="125" width="145" height="86" rx="10" fill="#ffffff" stroke="#0e9aa7" stroke-width="3"/>
+      <text x="277" y="160">Profile</text>
+      <text x="266" y="184" font-size="13" font-weight="600" fill="#6b7280">quality audit</text>
+      <rect x="444" y="125" width="145" height="86" rx="10" fill="#ffffff" stroke="#0e7c86" stroke-width="3"/>
+      <text x="470" y="160">Engineer</text>
+      <text x="461" y="184" font-size="13" font-weight="600" fill="#6b7280">1,470 × 48</text>
+      <rect x="640" y="125" width="145" height="86" rx="10" fill="#ffffff" stroke="#0e7c86" stroke-width="3"/>
+      <text x="673" y="160">Analyse</text>
+      <text x="656" y="184" font-size="13" font-weight="600" fill="#6b7280">42 questions</text>
+      <rect x="836" y="125" width="145" height="86" rx="10" fill="#ffffff" stroke="#0f2a44" stroke-width="3"/>
+      <text x="873" y="160">Excel</text>
+      <text x="848" y="184" font-size="13" font-weight="600" fill="#6b7280">11 charts, 7 slicers</text>
+    </g>
+    <g stroke="#0e7c86" stroke-width="4" fill="none" marker-end="url(#arrow)">
+      <path d="M204 168 H238"/>
+      <path d="M400 168 H434"/>
+      <path d="M596 168 H630"/>
+      <path d="M792 168 H826"/>
+    </g>
+    <g font-size="14" fill="#374151">
+      <text x="70" y="260">Raw file is preserved</text>
+      <text x="262" y="260">Issues quantified first</text>
+      <text x="450" y="260">Rules are auditable</text>
+      <text x="647" y="260">Python and SQL agree</text>
+      <text x="845" y="260">126 claims asserted</text>
+    </g>
+  </g>
+</svg>
